@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortal Kombat - Telegram Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Экран меню -->
+        <div id="menu-screen" class="screen active">
+            <div class="title">
+                <h1>⚔️ MORTAL KOMBAT ⚔️</h1>
+            </div>
+            <div class="menu-options">
+                <button id="start-game" class="menu-btn">НАЧАТЬ БОЙ</button>
+                <button id="select-character" class="menu-btn">ВЫБРАТЬ БОЙЦА</button>
+                <button id="controls" class="menu-btn">УПРАВЛЕНИЕ</button>
+                <button id="leaderboard" class="menu-btn">РЕКОРДЫ</button>
+            </div>
+            <div class="version">v1.0 | For Telegram Web Apps</div>
+        </div>
+
+        <!-- Экран выбора персонажа -->
+        <div id="character-screen" class="screen">
+            <h2>ВЫБЕРИТЕ БОЙЦА</h2>
+            <div class="characters-grid">
+                <div class="character-card" data-character="scorpion">
+                    <div class="character-icon">🔥</div>
+                    <h3>SCORPION</h3>
+                    <p>Сила: 8/10</p>
+                    <p>Скорость: 9/10</p>
+                </div>
+                <div class="character-card" data-character="subzero">
+                    <div class="character-icon">❄️</div>
+                    <h3>SUB-ZERO</h3>
+                    <p>Сила: 7/10</p>
+                    <p>Скорость: 8/10</p>
+                </div>
+                <div class="character-card" data-character="liukang">
+                    <div class="character-icon">👊</div>
+                    <h3>LIU KANG</h3>
+                    <p>Сила: 9/10</p>
+                    <p>Скорость: 7/10</p>
+                </div>
+                <div class="character-card" data-character="raiden">
+                    <div class="character-icon">⚡</div>
+                    <h3>RAIDEN</h3>
+                    <p>Сила: 8/10</p>
+                    <p>Скорость: 8/10</p>
+                </div>
+            </div>
+            <button id="back-to-menu" class="back-btn">← НАЗАД</button>
+        </div>
+
+        <!-- Экран боя -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="player-info">
+                    <div id="player-health-bar" class="health-bar">
+                        <div class="health-fill" id="player-health-fill"></div>
+                    </div>
+                    <div id="player-name" class="fighter-name">SCORPION</div>
+                </div>
+                
+                <div class="timer">99</div>
+                
+                <div class="player-info">
+                    <div id="enemy-health-bar" class="health-bar">
+                        <div class="health-fill" id="enemy-health-fill"></div>
+                    </div>
+                    <div id="enemy-name" class="fighter-name">SUB-ZERO</div>
+                </div>
+            </div>
+
+            <div class="arena">
+                <div id="player-fighter" class="fighter">
+                    <div class="character-sprite">🔥</div>
+                </div>
+                <div id="enemy-fighter" class="fighter">
+                    <div class="character-sprite">❄️</div>
+                </div>
+            </div>
+
+            <div class="controls-info">
+                <div class="controls-row">
+                    <span>A/D - Движение</span>
+                    <span>J - Удар</span>
+                    <span>K - Блок</span>
+                </div>
+                <div class="controls-row">
+                    <span>U - Супер удар</span>
+                    <span>SPACE - Прыжок</span>
+                    <span>L - ФАТАЛИТИ</span>
+                </div>
+            </div>
+
+            <div class="game-buttons">
+                <button id="pause-game" class="action-btn">⏸️</button>
+                <button id="quit-game" class="action-btn">🚪</button>
+            </div>
+        </div>
+
+        <!-- Экран паузы -->
+        <div id="pause-screen" class="screen overlay">
+            <div class="pause-content">
+                <h2>⏸️ ПАУЗА</h2>
+                <button id="resume-game" class="pause-btn">ПРОДОЛЖИТЬ</button>
+                <button id="restart-game" class="pause-btn">🔁 ЗАНОВО</button>
+                <button id="quit-to-menu" class="pause-btn">В МЕНЮ</button>
+            </div>
+        </div>
+
+        <!-- Экран управления -->
+        <div id="controls-screen" class="screen">
+            <h2>УПРАВЛЕНИЕ</h2>
+            <div class="controls-list">
+                <div class="control-item">
+                    <span class="key">A / D</span>
+                    <span>Движение влево/вправо</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">W / SPACE</span>
+                    <span>Прыжок</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">J</span>
+                    <span>Быстрый удар</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">K</span>
+                    <span>Блок</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">U</span>
+                    <span>Супер удар (зарядка)</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">L</span>
+                    <span>Фаталити (низкий HP)</span>
+                </div>
+            </div>
+            <button id="back-from-controls" class="back-btn">← НАЗАД</button>
+        </div>
+
+        <!-- Экран результатов -->
+        <div id="result-screen" class="screen overlay">
+            <div class="result-content">
+                <h2 id="result-title">FINISH HIM!</h2>
+                <div id="result-message"></div>
+                <div class="result-stats">
+                    <p>Время: <span id="fight-time">00:00</span></p>
+                    <p>Удары: <span id="hit-count">0</span></p>
+                    <p>Комбо: <span id="combo-count">0</span></p>
+                </div>
+                <div class="result-buttons">
+                    <button id="rematch" class="result-btn">РЕВАНШ</button>
+                    <button id="back-to-menu-result" class="result-btn">МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сообщения комбо -->
+        <div id="combo-message" class="combo-message"></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

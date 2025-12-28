@@ -1,0 +1,319 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.3);
+    border: 2px solid #8b0000;
+    position: relative;
+}
+
+.screen {
+    display: none;
+    padding: 20px;
+    min-height: 600px;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.5s;
+}
+
+/* Меню */
+.title {
+    text-align: center;
+    padding: 30px 0;
+    background: linear-gradient(90deg, #8b0000, #ff0000, #8b0000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 40px;
+}
+
+.title h1 {
+    font-size: 2.5em;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    letter-spacing: 3px;
+}
+
+.menu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.menu-btn {
+    background: linear-gradient(45deg, #8b0000, #b22222);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-btn:hover {
+    background: linear-gradient(45deg, #b22222, #ff0000);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.version {
+    text-align: center;
+    margin-top: 50px;
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* Выбор персонажа */
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.character-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.character-card:hover {
+    border-color: #ff0000;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+}
+
+.character-icon {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+/* Игровой экран */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: rgba(139, 0, 0, 0.2);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 200px;
+}
+
+.health-bar {
+    width: 100%;
+    height: 20px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff00, #ff0000);
+    width: 100%;
+    transition: width 0.3s;
+}
+
+.fighter-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #ffcc00;
+}
+
+.timer {
+    font-size: 2em;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.arena {
+    height: 300px;
+    background: linear-gradient(180deg, #222, #444);
+    border-radius: 10px;
+    position: relative;
+    margin: 20px 0;
+    overflow: hidden;
+    border: 3px solid #8b0000;
+}
+
+.fighter {
+    position: absolute;
+    bottom: 20px;
+    width: 80px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+#player-fighter {
+    left: 100px;
+}
+
+#enemy-fighter {
+    right: 100px;
+}
+
+.character-sprite {
+    font-size: 4em;
+    animation: idle 2s infinite alternate;
+}
+
+.controls-info {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.controls-row {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0;
+}
+
+.game-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.action-btn {
+    background: rgba(255, 0, 0, 0.3);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: rgba(255, 0, 0, 0.6);
+}
+
+/* Сообщения комбо */
+.combo-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3em;
+    font-weight: bold;
+    color: #ffcc00;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    animation: comboPopup 1s ease-out;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes idle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+@keyframes comboPopup {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    50% { opacity: 1; transform: translate(-50%, -60%) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -70%) scale(1); }
+}
+
+@keyframes hit {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .game-container {
+        max-width: 100%;
+        margin: 10px;
+    }
+    
+    .title h1 {
+        font-size: 1.8em;
+    }
+    
+    .characters-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .arena {
+        height: 200px;
+    }
+    
+    .fighter {
+        width: 60px;
+        height: 120px;
+    }
+    
+    .character-sprite {
+        font-size: 3em;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-btn {
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+    
+    .characters-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .player-info {
+        width: 100%;
+    }
+}
